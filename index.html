@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday - Putri Kandita Pranata</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ min-height:100vh;
+ overflow-x:hidden;
+ font-family:'Trebuchet MS',sans-serif;
+ color:#fff;
+ text-align:center;
+ background:linear-gradient(
+  135deg,
+  #ffc3df 0%,
+  #d0c1ff 50%,
+  #b4edff 100%
+ );
+}
+
+.container{
+ position:relative;
+ z-index:2;
+ min-height:100vh;
+ padding:45px 15px;
+ display:flex;
+ align-items:center;
+ flex-direction:column;
+}
+
+h1{
+ font-size:clamp(38px,8vw,65px);
+ margin:10px 0;
+ text-shadow:0 4px 15px #a45b9d;
+}
+
+.subtitle{
+ font-size:17px;
+}
+
+.name{
+ font-size:clamp(21px,5vw,29px);
+ font-weight:bold;
+ color:#fffbd0;
+ margin-top:15px;
+ text-shadow:0 3px 10px #a45b9d;
+}
+
+/* KUE */
+
+.cake-area{
+ margin:55px 0 25px;
+ position:relative;
+}
+
+.cake{
+ position:relative;
+ width:230px;
+ height:160px;
+}
+
+.layer{
+ position:absolute;
+ width:230px;
+ height:65px;
+ background:linear-gradient(#ffd1e6,#ff80b5);
+ border-radius:15px 15px 22px 22px;
+ bottom:0;
+ box-shadow:0 8px 0 #ec5799;
+}
+
+.layer:before{
+ content:"";
+ position:absolute;
+ top:0;
+ width:100%;
+ height:17px;
+ background:#fff7fc;
+ border-radius:50%;
+}
+
+.top{
+ position:absolute;
+ bottom:55px;
+ left:20px;
+ width:190px;
+ height:50px;
+ background:#fff0f8;
+ border-radius:50%;
+}
+
+.candle{
+ position:absolute;
+ bottom:100px;
+ left:108px;
+ width:14px;
+ height:55px;
+ border-radius:5px;
+ background:repeating-linear-gradient(
+ 45deg,#fff 0 7px,#ff85b8 7px 14px
+ );
+}
+
+.flame{
+ position:absolute;
+ bottom:153px;
+ left:107px;
+ width:17px;
+ height:27px;
+ background:radial-gradient(
+ ellipse at 50% 70%,
+ #fffbc2,#ffb347,#ff7043
+ );
+ border-radius:50% 50% 40% 40%;
+ transform-origin:bottom;
+ animation:flicker .3s infinite alternate;
+ filter:drop-shadow(0 0 12px orange);
+}
+
+@keyframes flicker{
+ to{
+  transform:rotate(8deg) scale(.85);
+ }
+}
+
+.smoke{
+ display:none;
+ position:absolute;
+ bottom:155px;
+ left:106px;
+ font-size:27px;
+ animation:smoke 2s forwards;
+}
+
+@keyframes smoke{
+ to{
+  transform:translateY(-60px);
+  opacity:0;
+ }
+}
+
+/* TOMBOL */
+
+button{
+ border:0;
+ padding:15px 30px;
+ border-radius:30px;
+ font-size:17px;
+ font-weight:bold;
+ cursor:pointer;
+ color:#bd347d;
+ background:#fff;
+ box-shadow:0 5px 15px #a3449540;
+ margin:15px;
+}
+
+button:disabled{
+ opacity:.65;
+ cursor:default;
+}
+
+/* VIDEO */
+
+.video-section{
+ width:100%;
+ max-width:550px;
+ margin:15px auto 30px;
+}
+
+.video-frame{
+ padding:8px;
+ border-radius:20px;
+ background:linear-gradient(
+  135deg,#fff,#ffabd0,#c4b2ff
+ );
+ box-shadow:0 10px 30px #8b3b9b40;
+}
+
+video{
+ display:block;
+ width:100%;
+ border-radius:14px;
+ background:#000;
+}
+
+/* DOA */
+
+.message{
+ max-width:500px;
+ width:100%;
+ line-height:1.9;
+ background:#ffffff45;
+ border:1px solid #ffffff90;
+ border-radius:22px;
+ padding:22px;
+ margin:25px auto;
+}
+
+.message h2{
+ margin-top:0;
+}
+
+/* BALON */
+
+.balloon{
+ position:fixed;
+ bottom:-90px;
+ width:30px;
+ height:40px;
+ border-radius:50%;
+ z-index:1;
+ animation:fly 22s linear infinite;
+ will-change:transform;
+ opacity:.95;
+ pointer-events:none;
+}
+
+.balloon:after{
+ content:"";
+ position:absolute;
+ bottom:-6px;
+ left:12px;
+ border-left:4px solid transparent;
+ border-right:4px solid transparent;
+ border-top:8px solid currentColor;
+}
+
+.balloon:before{
+ content:"";
+ position:absolute;
+ top:39px;
+ left:14px;
+ height:40px;
+ border-left:1px solid #ffffffa0;
+}
+
+@keyframes fly{
+ from{
+  transform:translate3d(0,0,0);
+ }
+ to{
+  transform:translate3d(12px,-120vh,0);
+ }
+}
+
+/* KONFETI */
+
+#confetti{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:5;
+}
+
+.footer{
+ margin-top:20px;
+ font-size:14px;
+ opacity:.9;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+ <div style="font-size:32px">🎈 🎀 🎈</div>
+
+ <h1>Happy Birthday</h1>
+
+ <p class="subtitle">A Special Day For You</p>
+
+ <div class="name">PUTRI KANDITA PRANATA</div>
+
+ <!-- KUE -->
+
+ <div class="cake-area">
+  <div class="cake">
+   <div class="layer"></div>
+   <div class="top"></div>
+   <div class="candle"></div>
+   <div class="flame" id="flame"></div>
+   <div class="smoke" id="smoke">☁</div>
+  </div>
+ </div>
+
+ <h2 id="instruction">Make a Wish</h2>
+
+ <p id="description">Tiup lilinnya!</p>
+
+ <button id="blowButton" onclick="extinguish()">
+  🌬️ Tiup Lilin
+ </button>
+
+ <!-- VIDEO -->
+
+ <div class="video-section">
+
+  <h2>🎬 Special Video</h2>
+
+  <div class="video-frame">
+   <video
+    id="birthdayVideo"
+    controls
+    playsinline
+    preload="metadata"
+   >
+    <source src="dita.mp4" type="video/mp4">
+    Browser tidak mendukung pemutaran video.
+   </video>
+  </div>
+
+ </div>
+
+ <!-- DOA -->
+
+ <div class="message">
+
+  <h2>Doa dan Harapan</h2>
+
+  <p>
+   Selamat bertambah usia.
+   Semoga di setiap langkah ke depan,
+   selalu diberikan kesehatan,
+   ketenangan hati, dan kemudahan
+   dalam menjalani kehidupan.
+  </p>
+
+  <p>
+   Semoga segala usaha membuahkan hasil,
+   setiap rencana diberikan jalan terbaik,
+   dan segala hal baik yang sedang diperjuangkan
+   dapat tercapai pada waktunya.
+  </p>
+
+  <p>
+   Semoga tahun ini menjadi awal
+   dari banyak kesempatan dan pengalaman
+   yang lebih baik.
+  </p>
+
+  <p><b>Selamat ulang tahun.</b></p>
+
+ </div>
+
+ <div class="footer">From Fajar</div>
+
+</div>
+
+<script>
+
+/* WARNA */
+
+const colors=[
+ '#ff70b0',
+ '#ffe16b',
+ '#b6a5ff',
+ '#83e4ff',
+ '#8cf0c0',
+ '#ffae83',
+ '#ffffff'
+];
+
+/* BALON - 6 SAJA */
+
+for(let i=0;i<6;i++){
+
+ const b=document.createElement('div');
+
+ b.className='balloon';
+
+ const color=colors[i%colors.length];
+
+ b.style.background=color;
+ b.style.color=color;
+ b.style.left=Math.random()*100+'%';
+
+ b.style.animationDuration=
+ (20+Math.random()*6)+'s';
+
+ b.style.animationDelay=
+ (-Math.random()*20)+'s';
+
+ document.body.appendChild(b);
+}
+
+/* SISTEM LILIN */
+
+let blown=false;
+
+function extinguish(){
+
+ if(blown)return;
+
+ blown=true;
+
+ document.getElementById('flame').style.display='none';
+
+ document.getElementById('smoke').style.display='block';
+
+ document.getElementById('instruction').textContent=
+ 'Wish Granted ✨';
+
+ document.getElementById('description').textContent=
+ 'Semoga semua harapan baik menjadi kenyataan.';
+
+ document.getElementById('blowButton').disabled=true;
+
+ confetti();
+}
+
+/* VIDEO MAKSIMAL 30 DETIK */
+
+const video=document.getElementById('birthdayVideo');
+
+let stopTimer=null;
+
+video.addEventListener('play',function(){
+
+ if(this.currentTime>=30){
+  this.currentTime=0;
+ }
+
+ clearTimeout(stopTimer);
+
+ stopTimer=setTimeout(()=>{
+
+  video.pause();
+  video.currentTime=30;
+
+ },Math.max(0,(30-this.currentTime)*1000));
+
+});
+
+video.addEventListener('pause',function(){
+ clearTimeout(stopTimer);
+});
+
+video.addEventListener('seeking',function(){
+
+ if(this.currentTime>30){
+  this.currentTime=30;
+ }
+
+});
+
+/* KONFETI */
+
+function confetti(){
+
+ const canvas=document.getElementById('confetti');
+ const ctx=canvas.getContext('2d');
+
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+ let pieces=[];
+
+ for(let i=0;i<100;i++){
+
+  pieces.push({
+   x:Math.random()*canvas.width,
+   y:-Math.random()*canvas.height,
+   s:Math.random()*8+4,
+   c:colors[Math.floor(Math.random()*colors.length)],
+   v:Math.random()*4+2,
+   r:Math.random()*6
+  });
+
+ }
+
+ let frame=0;
+
+ function draw(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+
+   ctx.fillStyle=p.c;
+
+   ctx.save();
+   ctx.translate(p.x,p.y);
+   ctx.rotate(p.r);
+   ctx.fillRect(0,0,p.s,p.s);
+   ctx.restore();
+
+   p.y+=p.v;
+   p.r+=.05;
+
+  });
+
+  frame++;
+
+  if(frame<180){
+   requestAnimationFrame(draw);
+  }else{
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+
+ }
+
+ draw();
+}
+
+window.addEventListener('resize',()=>{
+
+ const canvas=document.getElementById('confetti');
+
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+
+});
+
+</script>
+
+</body>
+</html>
